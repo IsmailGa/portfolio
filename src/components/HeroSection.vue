@@ -17,7 +17,7 @@ onMounted(() => {
 <template>
   <section
     id="hero"
-    class="relative mx-auto flex min-h-[92vh] w-full max-w-7xl flex-col justify-center px-4 pb-16 pt-28 sm:min-h-screen sm:px-6 sm:pt-32 lg:px-12 xl:px-16"
+    class="relative mx-auto flex min-h-[92vh] w-full max-w-7xl flex-col justify-center px-4 pb-14 pt-28 sm:min-h-screen sm:px-6 sm:pb-16 sm:pt-32 lg:px-12 xl:px-16"
   >
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <!-- Copy -->
@@ -36,13 +36,13 @@ onMounted(() => {
           class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 transition-all duration-700 delay-200"
           :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
         >
-          <span class="font-display text-lg font-semibold sm:text-xl">{{ t.hero.role }}</span>
+          <span class="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">{{ t.hero.role }}</span>
           <span class="hidden h-1 w-1 rounded-full bg-line-strong sm:block" />
-          <span class="text-base text-muted sm:text-lg">{{ t.hero.subRole }}</span>
+          <span class="text-lg text-muted sm:text-xl">{{ t.hero.subRole }}</span>
         </div>
 
         <p
-          class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg transition-all duration-700 delay-300"
+          class="mt-5 max-w-xl text-lg leading-[1.5] text-muted sm:text-xl transition-all duration-700 delay-300"
           :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
         >
           {{ t.hero.pitch }}
@@ -55,7 +55,7 @@ onMounted(() => {
           <a
             href="/Ismail_Gayratov_Resume.pdf"
             download="Ismail_Gayratov_Resume.pdf"
-            class="btn-primary group inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold"
+            class="btn-primary group inline-flex items-center gap-2.5 rounded-xl px-6 py-4 text-base font-semibold"
             @click="soundManager.playChime()"
           >
             <FileDown class="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -66,7 +66,7 @@ onMounted(() => {
             :href="portfolioData.telegram"
             target="_blank"
             rel="noopener"
-            class="btn-ghost group inline-flex items-center gap-2.5 rounded-xl px-5 py-3.5 text-sm font-semibold"
+            class="btn-ghost group inline-flex items-center gap-2.5 rounded-xl px-5 py-4 text-base font-semibold"
             @click="soundManager.playClick()"
           >
             <Send class="h-4 w-4 text-accent" />
@@ -81,16 +81,16 @@ onMounted(() => {
           :class="isLoaded ? 'opacity-100' : 'opacity-0'"
         >
           <div class="pr-4">
-            <dd class="font-display text-2xl font-bold sm:text-3xl">{{ t.hero.years }}</dd>
-            <dt class="mt-1 text-xs text-muted">{{ t.hero.fintechExp }}</dt>
+            <dd class="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.years }}</dd>
+            <dt class="mt-1.5 text-sm text-muted">{{ t.hero.fintechExp }}</dt>
           </div>
           <div class="px-4">
-            <dd class="font-display text-2xl font-bold text-accent sm:text-3xl">−70%</dd>
-            <dt class="mt-1 text-xs text-muted">{{ t.hero.degreeGpa }}</dt>
+            <dd class="font-display text-3xl font-bold tracking-[-0.03em] text-accent sm:text-4xl">−70%</dd>
+            <dt class="mt-1.5 text-sm text-muted">{{ t.hero.degreeGpa }}</dt>
           </div>
           <div class="pl-4">
-            <dd class="font-display text-2xl font-bold sm:text-3xl">{{ t.hero.c1Level }}</dd>
-            <dt class="mt-1 text-xs text-muted">{{ t.hero.englishLevel }}</dt>
+            <dd class="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.c1Level }}</dd>
+            <dt class="mt-1.5 text-sm text-muted">{{ t.hero.englishLevel }}</dt>
           </div>
         </dl>
       </div>

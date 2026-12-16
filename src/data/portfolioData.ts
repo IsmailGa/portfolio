@@ -74,6 +74,23 @@ export const portfolioData = {
       tags: ["Vue 3", "Vuetify", "TypeScript", "Vitest", "Docker", "Feature-Sliced Design"]
     },
     {
+      id: "yslp",
+      role: "Full-Stack Developer",
+      company: "YSLP (Youth Sports Leaders Program)",
+      location: "Tashkent, Uzbekistan",
+      category: "Sports / Volunteering",
+      period: "Apr 2026 – Oct 2026",
+      current: false,
+      description: [
+        "Built from scratch and independently maintained an end-to-end web platform for a national sports volunteering and youth leadership ecosystem in Uzbekistan.",
+        "Frontend in Vue 3 + TypeScript: landing pages, real-time event catalog with capacity tracking, volunteer onboarding, news feed and personal dashboard.",
+        "Backend in Django + PostgreSQL: REST APIs, role-based access control, event registration, automated hour logging and dynamic leaderboards.",
+        "Provisioned and hardened a Linux VPS (Nginx, SSL/TLS, process supervision) and built GitLab CI/CD pipelines with zero-downtime deployments.",
+        "Handles ~3,000 DAU and peak registration spikes for 9,000+ volunteers and 54,000+ tracked volunteer hours."
+      ],
+      tags: ["Vue 3", "TypeScript", "Tailwind CSS", "Django", "DRF", "PostgreSQL", "Nginx", "Docker", "GitLab CI/CD"]
+    },
+    {
       id: "multicard",
       role: "Frontend Developer",
       company: "Multicard (Rahmat)",
@@ -146,6 +163,7 @@ export const portfolioData = {
       skills: [
         { name: "Node.js", featured: true },
         { name: "Express", featured: false },
+        { name: "Django / DRF", featured: true },
         { name: "FastAPI", featured: false },
         { name: "REST API", featured: true }
       ]

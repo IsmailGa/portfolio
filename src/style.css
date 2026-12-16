@@ -170,10 +170,10 @@ html.theme-switching *::after {
 .section-wrap {
   max-width: 80rem;
   margin-inline: auto;
-  padding: 5rem 1rem;
-  scroll-margin-top: 5rem;
+  padding: 2.5rem 1rem;
+  scroll-margin-top: 4.5rem;
 }
-@media (min-width: 640px) { .section-wrap { padding: 7rem 1.5rem; } }
+@media (min-width: 640px) { .section-wrap { padding: 3.75rem 1.5rem; } }
 @media (min-width: 1024px) { .section-wrap { padding-inline: 3rem; } }
 @media (min-width: 1280px) { .section-wrap { padding-inline: 4rem; } }
 

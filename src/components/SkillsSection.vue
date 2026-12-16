@@ -18,6 +18,7 @@ const frontendSkills: Skill[] = [
 const backendDataSkills: Skill[] = [
   { name: 'Node.js', featured: true },
   { name: 'Express.js', featured: false },
+  { name: 'Django & DRF', featured: true },
   { name: 'FastAPI', featured: false },
   { name: 'REST API Design', featured: true },
   { name: 'PostgreSQL', featured: true },
@@ -41,11 +42,11 @@ const columns = [
 
 <template>
   <section id="capabilities" class="section-wrap">
-    <div class="mb-12 max-w-2xl sm:mb-16">
-      <h2 class="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+    <div class="mb-10 max-w-4xl sm:mb-12">
+      <h2 class="font-display text-[clamp(2.5rem,6.2vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em]">
         {{ t.capabilities.titleMain }} <span class="text-accent">{{ t.capabilities.titleAccent }}</span>
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">{{ t.capabilities.desc }}</p>
+      <p class="mt-6 max-w-2xl text-lg leading-[1.5] text-muted sm:text-xl">{{ t.capabilities.desc }}</p>
     </div>
 
     <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -55,8 +56,8 @@ const columns = [
             <component :is="col.icon" class="h-5 w-5" />
           </span>
           <div>
-            <h3 class="font-display text-lg font-semibold leading-tight">{{ t.capabilities.columns[col.key] }}</h3>
-            <span class="text-xs text-muted">{{ col.sub }}</span>
+            <h3 class="font-display text-xl font-bold leading-tight tracking-[-0.02em]">{{ t.capabilities.columns[col.key] }}</h3>
+            <span class="text-sm text-muted">{{ col.sub }}</span>
           </div>
         </div>
 
@@ -64,7 +65,7 @@ const columns = [
           <li
             v-for="skill in col.skills"
             :key="skill.name"
-            class="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2.5 text-sm transition-colors hover:bg-surface-2"
+            class="flex items-center justify-between gap-3 rounded-lg px-2.5 py-2.5 text-base transition-colors hover:bg-surface-2"
           >
             <span :class="skill.featured ? 'font-medium' : 'text-muted'">{{ skill.name }}</span>
             <Star v-if="skill.featured" class="h-3.5 w-3.5 shrink-0 fill-accent-solid text-accent-solid" aria-label="Core skill" />

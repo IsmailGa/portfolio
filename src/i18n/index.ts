@@ -69,7 +69,7 @@ export const translations = {
       achievementsLabel: 'Ключевые результаты и задачи:',
       techStackLabel: 'Используемый стек:',
       screensLabel: 'Скриншоты проекта',
-      shots: { dashboard: 'Главная панель', auth: 'Вход в систему' },
+      shots: { dashboard: 'Главная панель', auth: 'Вход в систему', home: 'Главная', leadership: 'Лидерство', news: 'Новости' },
       items: [
         {
           id: 'trustbank',
@@ -94,6 +94,29 @@ export const translations = {
             'Работал в Agile/Scrum команде с бэкендом, QA и дизайном.'
           ],
           tags: ['Vue 3', 'Vuetify', 'TypeScript', 'Vitest', 'Docker', 'REST API']
+        },
+        {
+          id: 'yslp',
+          role: 'Fullstack-разработчик',
+          company: 'YSLP',
+          location: 'Ташкент, Узбекистан',
+          category: 'Спорт / Волонтёрство',
+          period: 'Апр 2026 – Окт 2026',
+          badge: 'Fullstack · с нуля',
+          metrics: [
+            { label: 'DAU', value: '~3 000' },
+            { label: 'Волонтёры', value: '9 000+' },
+            { label: 'Часы', value: '54 000+' },
+            { label: 'Стек', value: 'Vue 3 + Django' }
+          ],
+          description: [
+            'С нуля построил и в одиночку поддерживал платформу Youth Sports Leaders Program — национальной экосистемы спортивного волонтёрства и молодёжного лидерства в Узбекистане.',
+            'Регистрация на события, учёт смен, треки лидерства и публичный рейтинг по подтверждённым часам — для тысяч волонтёров на международных и местных турнирах.',
+            'Frontend на Vue 3 + TypeScript, backend и REST API на Django + PostgreSQL с ролями: волонтёр, координатор, лидер, администратор.',
+            'Сам поднял и защитил Linux VPS (Nginx, SSL/TLS, Docker) и настроил GitLab CI/CD с zero-downtime деплоем.',
+            'Платформа держит ~3 000 DAU и пики во время регистраций на крупные события: 9 000+ волонтёров, 54 000+ часов.'
+          ],
+          tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Django', 'DRF', 'PostgreSQL', 'Nginx', 'Docker', 'GitLab CI/CD', 'Linux VPS']
         },
         {
           id: 'multicard',
@@ -299,7 +322,7 @@ export const translations = {
       achievementsLabel: 'Key Scope & Deliverables:',
       techStackLabel: 'Applied Tech Stack:',
       screensLabel: 'Project screens',
-      shots: { dashboard: 'Main dashboard', auth: 'Sign-in' },
+      shots: { dashboard: 'Main dashboard', auth: 'Sign-in', home: 'Home', leadership: 'Leadership', news: 'News' },
       items: [
         {
           id: 'trustbank',
@@ -324,6 +347,29 @@ export const translations = {
             'Worked in an Agile/Scrum team with backend, QA and design.'
           ],
           tags: ['Vue 3', 'Vuetify', 'TypeScript', 'Vitest', 'Docker', 'Pinia', 'REST API']
+        },
+        {
+          id: 'yslp',
+          role: 'Full-Stack Developer',
+          company: 'YSLP',
+          location: 'Tashkent, Uzbekistan',
+          category: 'Sports / Volunteering',
+          period: 'Apr 2026 – Oct 2026',
+          badge: 'Full-stack · from scratch',
+          metrics: [
+            { label: 'DAU', value: '~3,000' },
+            { label: 'Volunteers', value: '9,000+' },
+            { label: 'Hours tracked', value: '54,000+' },
+            { label: 'Stack', value: 'Vue 3 + Django' }
+          ],
+          description: [
+            'Built from scratch and solely maintained the platform for Youth Sports Leaders Program, a national sports volunteering and youth leadership ecosystem in Uzbekistan.',
+            'Event registration, shift tracking, leadership tracks and public leaderboards based on verified hours, for thousands of volunteers at international and local events.',
+            'Frontend in Vue 3 + TypeScript; backend and REST APIs in Django + PostgreSQL with roles for volunteers, coordinators, leaders and admins.',
+            'Provisioned and hardened a Linux VPS (Nginx, SSL/TLS, Docker) and set up GitLab CI/CD with zero-downtime deployments.',
+            'Handles ~3,000 DAU and peak spikes during major event registrations: 9,000+ volunteers, 54,000+ tracked hours.'
+          ],
+          tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Django', 'DRF', 'PostgreSQL', 'Nginx', 'Docker', 'GitLab CI/CD', 'Linux VPS']
         },
         {
           id: 'multicard',
@@ -529,7 +575,7 @@ export const translations = {
       achievementsLabel: 'Asosiy vazifalar va natijalar:',
       techStackLabel: 'Qo\'llanilgan texnologiyalar:',
       screensLabel: 'Loyiha ekranlari',
-      shots: { dashboard: 'Asosiy panel', auth: 'Tizimga kirish' },
+      shots: { dashboard: 'Asosiy panel', auth: 'Tizimga kirish', home: 'Bosh sahifa', leadership: 'Yetakchilik', news: 'Yangiliklar' },
       items: [
         {
           id: 'trustbank',
@@ -554,6 +600,29 @@ export const translations = {
             'Backend, QA va dizayn jamoalari bilan Agile/Scrum asosida ishlash.'
           ],
           tags: ['Vue 3', 'Vuetify', 'TypeScript', 'Vitest', 'Docker', 'Pinia', 'REST API']
+        },
+        {
+          id: 'yslp',
+          role: 'Full-Stack Dasturchi',
+          company: 'YSLP',
+          location: 'Toshkent, O\'zbekiston',
+          category: 'Sport / Volontyorlik',
+          period: 'Apr 2026 – Okt 2026',
+          badge: 'Full-stack · noldan',
+          metrics: [
+            { label: 'DAU', value: '~3 000' },
+            { label: 'Volontyorlar', value: '9 000+' },
+            { label: 'Soatlar', value: '54 000+' },
+            { label: 'Stek', value: 'Vue 3 + Django' }
+          ],
+          description: [
+            'Youth Sports Leaders Program — O\'zbekistondagi milliy sport volontyorligi va yoshlar yetakchiligi ekotizimi uchun platformani noldan qurish va yakka o\'zim qo\'llab-quvvatlash.',
+            'Minglab volontyorlar uchun tadbirlarga ro\'yxatdan o\'tish, smenalarni hisobga olish, yetakchilik treklari va tasdiqlangan soatlar bo\'yicha ochiq reyting.',
+            'Frontend: Vue 3 + TypeScript; backend va REST API: Django + PostgreSQL, rollar — volontyor, koordinator, yetakchi, administrator.',
+            'Linux VPS ni noldan sozlash va himoyalash (Nginx, SSL/TLS, Docker), GitLab CI/CD va zero-downtime deploy.',
+            '~3 000 DAU va yirik tadbirlarga ro\'yxatdan o\'tishdagi pik yuklamalar: 9 000+ volontyor, 54 000+ soat.'
+          ],
+          tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Django', 'DRF', 'PostgreSQL', 'Nginx', 'Docker', 'GitLab CI/CD', 'Linux VPS']
         },
         {
           id: 'multicard',
