@@ -41,7 +41,7 @@ const highlights = computed(() =>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
         <div v-for="(item, idx) in highlights" :key="idx" class="card card-hover group p-6">
-          <span class="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent-solid group-hover:text-on-accent">
+          <span class="mb-5 grid h-11 w-11 place-items-center rounded-[10px] border border-line bg-surface-2 text-fg transition-colors group-hover:text-accent">
             <component :is="item.icon" class="h-5 w-5" />
           </span>
           <h4 class="font-display text-xl font-bold leading-tight tracking-[-0.02em]">{{ item.title }}</h4>

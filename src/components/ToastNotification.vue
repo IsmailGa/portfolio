@@ -20,7 +20,7 @@ defineProps<{
       v-if="show"
       role="status"
       aria-live="polite"
-      class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 select-none items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm shadow-pop sm:left-auto sm:right-6 sm:translate-x-0"
+      class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 select-none items-center gap-3 rounded-[10px] border border-line bg-surface px-4 py-3 text-sm shadow-pop sm:left-auto sm:right-6 sm:translate-x-0"
     >
       <CheckCircle2 class="h-5 w-5 shrink-0 text-accent" />
       <span class="font-medium">{{ message }}</span>

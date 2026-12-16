@@ -18,7 +18,7 @@ const languages = computed(() => t.value.education.languagesList)
     <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
       <div class="space-y-4 lg:col-span-7">
         <div class="mb-2 flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent-soft text-accent">
+          <span class="grid h-9 w-9 place-items-center rounded-[10px] border border-line bg-surface text-fg">
             <GraduationCap class="h-4 w-4" />
           </span>
           <h3 class="font-display text-2xl font-bold tracking-[-0.02em]">{{ t.education.degreesTitle }}</h3>
@@ -27,7 +27,7 @@ const languages = computed(() => t.value.education.languagesList)
         <div v-for="(edu, idx) in education" :key="idx" class="card card-hover p-6 sm:p-7">
           <div class="mb-2 flex flex-wrap items-start justify-between gap-3">
             <h4 class="font-display text-xl font-bold leading-tight tracking-[-0.02em] sm:text-2xl">{{ edu.degree }}</h4>
-            <span class="shrink-0 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">{{ edu.status }}</span>
+            <span class="shrink-0 rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{{ edu.status }}</span>
           </div>
           <div class="text-base font-medium text-accent">{{ edu.institution }}</div>
           <div class="mt-1 text-base text-muted">{{ edu.department }}</div>
@@ -37,7 +37,7 @@ const languages = computed(() => t.value.education.languagesList)
 
       <div class="space-y-4 lg:col-span-5">
         <div class="mb-2 flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent-soft text-accent">
+          <span class="grid h-9 w-9 place-items-center rounded-[10px] border border-line bg-surface text-fg">
             <Languages class="h-4 w-4" />
           </span>
           <h3 class="font-display text-2xl font-bold tracking-[-0.02em]">{{ t.education.languagesTitle }}</h3>
@@ -58,7 +58,7 @@ const languages = computed(() => t.value.education.languagesList)
               :aria-label="lang.name"
             >
               <div
-                class="h-full rounded-full bg-gradient-to-r from-accent-solid to-accent-hover transition-all duration-1000"
+                class="h-full rounded-full bg-accent-solid transition-all duration-1000"
                 :style="{ width: `${lang.percentage}%` }"
               />
             </div>

@@ -192,7 +192,7 @@ watch(lightbox, (v) => {
               :key="item.id"
               type="button"
               class="relative h-12 cursor-pointer overflow-hidden rounded-full px-6 text-base font-semibold transition-colors duration-200"
-              :class="activeIndex === idx ? 'bg-fg text-bg' : 'bg-surface text-muted ring-1 ring-line hover:text-fg'"
+              :class="activeIndex === idx ? 'bg-fg text-bg' : 'bg-surface text-muted ring-1 ring-line hover:text-fg hover:ring-line-strong'"
               @click="goTo(idx)"
             >
               <span class="relative z-10">{{ item.company }}</span>
@@ -203,7 +203,7 @@ watch(lightbox, (v) => {
               />
             </button>
           </nav>
-          <span class="shrink-0 font-mono text-base text-faint">
+          <span class="num shrink-0 font-mono text-base text-faint">
             <span class="text-fg">{{ pad(activeIndex + 1) }}</span> / {{ pad(items.length) }}
           </span>
         </div>
@@ -211,7 +211,7 @@ watch(lightbox, (v) => {
         <!-- Case (swaps on scroll) -->
         <div class="relative min-h-0 flex-1">
           <Transition :name="`case-${direction}`">
-            <article :key="active.id" class="absolute inset-0 flex flex-col overflow-hidden rounded-[32px] bg-surface ring-1 ring-line">
+            <article :key="active.id" class="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
               <div class="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_380px]">
                 <!-- Left: story -->
                 <div data-native-scroll class="flex min-h-0 flex-col overflow-y-auto px-10 pb-8 pt-9 [scrollbar-width:thin] xl:px-12">
@@ -223,7 +223,7 @@ watch(lightbox, (v) => {
                     {{ active.company }}
                   </h3>
                   <p class="mt-3 text-[22px] font-semibold tracking-[-0.01em] text-accent">{{ active.role }}</p>
-                  <p class="mt-1 text-[17px] text-muted">{{ active.period }} · {{ active.location }}</p>
+                  <p class="num mt-2 font-mono text-sm text-faint">{{ active.period }} · {{ active.location }}</p>
 
                   <ol class="mt-7 space-y-3.5">
                     <li v-for="(bullet, bIdx) in active.description" :key="bIdx" class="flex gap-4">
@@ -237,7 +237,7 @@ watch(lightbox, (v) => {
                 <aside class="flex min-h-0 flex-col gap-6 overflow-hidden bg-surface-2/60 p-8 xl:p-9">
                   <dl class="grid grid-cols-2 gap-x-6 gap-y-6">
                     <div v-for="metric in active.metrics" :key="metric.label" class="min-w-0">
-                      <dd class="font-display text-[clamp(1.5rem,2vw,2rem)] font-bold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]">{{ metric.value }}</dd>
+                      <dd class="num font-display text-[clamp(1.5rem,2vw,2rem)] font-bold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]">{{ metric.value }}</dd>
                       <dt class="mt-1.5 text-[15px] text-muted">{{ metric.label }}</dt>
                     </div>
                   </dl>
@@ -257,7 +257,7 @@ watch(lightbox, (v) => {
                     </div>
                     <button
                       type="button"
-                      class="group relative block w-full cursor-zoom-in overflow-hidden rounded-[20px] bg-surface ring-1 ring-line"
+                      class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-surface ring-1 ring-line"
                       @click="lightbox = shotFor(active.id)"
                     >
                       <img
@@ -273,7 +273,7 @@ watch(lightbox, (v) => {
                   </div>
 
                   <div class="mt-auto flex flex-wrap gap-2">
-                    <span v-for="tag in active.tags" :key="tag" class="rounded-full bg-surface px-3.5 py-1.5 text-sm font-medium text-fg ring-1 ring-line">
+                    <span v-for="tag in active.tags" :key="tag" class="rounded-full border border-line bg-surface px-3 py-1 font-mono text-[13px] text-fg">
                       {{ tag }}
                     </span>
                   </div>
@@ -322,7 +322,7 @@ watch(lightbox, (v) => {
           v-for="item in items"
           :key="item.id"
           :ref="setMobileEl(item.id)"
-          class="scroll-mt-[140px] overflow-hidden rounded-[28px] bg-surface ring-1 ring-line"
+          class="scroll-mt-[140px] overflow-hidden rounded-2xl border border-line bg-surface"
         >
           <div class="p-6 sm:p-9">
             <span class="inline-block rounded-full bg-accent-soft px-3.5 py-1 text-sm font-semibold text-accent">{{ item.badge }}</span>
@@ -330,11 +330,11 @@ watch(lightbox, (v) => {
               {{ item.company }}
             </h3>
             <p class="mt-2.5 text-lg font-semibold text-accent sm:text-xl">{{ item.role }}</p>
-            <p class="mt-1 text-base text-muted">{{ item.period }} · {{ item.location }}</p>
+            <p class="num mt-2 font-mono text-[13px] text-faint">{{ item.period }} · {{ item.location }}</p>
 
             <dl class="mt-7 grid grid-cols-2 gap-x-4 gap-y-5">
               <div v-for="metric in item.metrics" :key="metric.label">
-                <dd class="font-display text-[clamp(1.25rem,5.2vw,1.875rem)] font-bold leading-[1.1] tracking-[-0.025em]">{{ metric.value }}</dd>
+                <dd class="num font-display text-[clamp(1.25rem,5.2vw,1.875rem)] font-bold leading-[1.1] tracking-[-0.025em]">{{ metric.value }}</dd>
                 <dt class="mt-1.5 text-[15px] text-muted">{{ metric.label }}</dt>
               </div>
             </dl>
@@ -355,7 +355,7 @@ watch(lightbox, (v) => {
             </div>
             <button
               type="button"
-              class="block w-full cursor-zoom-in overflow-hidden rounded-[20px] ring-1 ring-line"
+              class="block w-full cursor-zoom-in overflow-hidden rounded-xl ring-1 ring-line"
               @click="lightbox = shotFor(item.id)"
             >
               <img :key="shotFor(item.id).src" :src="shotFor(item.id).src" :alt="t.work.shots[shotFor(item.id).key]" loading="lazy" class="block w-full" />
@@ -370,7 +370,7 @@ watch(lightbox, (v) => {
               </li>
             </ol>
             <div class="mt-8 flex flex-wrap gap-2">
-              <span v-for="tag in item.tags" :key="tag" class="rounded-full bg-surface-2 px-3.5 py-1.5 text-sm font-medium text-fg">
+              <span v-for="tag in item.tags" :key="tag" class="rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-[13px] text-fg">
                 {{ tag }}
               </span>
             </div>

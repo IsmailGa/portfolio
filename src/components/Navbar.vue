@@ -88,11 +88,11 @@ onUnmounted(() => {
     :class="isScrolled ? 'py-2.5' : 'py-4 sm:py-5'"
   >
     <div
-      class="mx-auto max-w-7xl flex items-center justify-between gap-3 px-3 sm:px-4 lg:px-6 transition-all duration-300"
+      class="mx-auto flex max-w-[calc(70rem+2.5rem)] items-center justify-between gap-3 px-3 transition-all duration-300 sm:max-w-[calc(70rem+3rem)] sm:px-4"
     >
       <div
         class="flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2 sm:px-4 transition-all duration-300"
-        :class="isScrolled ? 'bg-surface/92 backdrop-blur-xl border border-line shadow-card' : 'border border-transparent'"
+        :class="isScrolled ? 'bg-surface/90 backdrop-blur-xl border border-line' : 'border border-transparent'"
       >
         <!-- Brand -->
         <a href="#hero" class="flex items-center gap-2.5 shrink-0" @click="handleLinkClick('#hero')">

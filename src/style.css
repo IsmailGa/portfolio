@@ -7,30 +7,32 @@
 :root {
   color-scheme: light;
 
-  --bg: #f6f9f9;
-  --bg-alt: #edf3f3;
+  /* Neutrals — "Shipped Work Over Noise" (see DESIGN.md) */
+  --bg: #f7f8fa;
+  --bg-alt: #f0f2f5;
   --surface: #ffffff;
-  --surface-2: #f1f6f6;
-  --line: #dbe5e6;
-  --line-strong: #b7c9cb;
+  --surface-2: #f2f4f7;
+  --line: #e4e7ec;
+  --line-strong: #cfd4dc;
 
-  --fg: #0a1a1f;
-  --muted: #475f67;
-  --faint: #6b8289;
+  --fg: #0f1115;
+  --muted: #4b5565;
+  --faint: #6b7484;
 
+  /* The one accent: project teal */
   --accent: #0a7f79;          /* text / icons on bg (AA on white) */
   --accent-solid: #0d9488;    /* filled buttons */
   --accent-solid-hover: #0b7f75;
   --on-accent: #ffffff;
   --accent-soft: rgba(13, 148, 136, 0.1);
-  --pink: #e0457f;
+  --pink: var(--accent);
 
-  --shadow-card: 0 1px 2px rgba(10, 26, 31, 0.05), 0 8px 24px -12px rgba(10, 26, 31, 0.12);
-  --shadow-pop: 0 20px 50px -20px rgba(10, 60, 60, 0.35);
-  --glow: rgba(13, 148, 136, 0.14);
-  --dot: rgba(10, 26, 31, 0.09);
+  --shadow-card: 0 1px 2px rgba(15, 17, 21, 0.04);
+  --shadow-pop: 0 12px 32px -16px rgba(15, 17, 21, 0.25);
+  --glow: transparent;
+  --dot: transparent;
 
-  --font-display: 'Clash Display', 'Syne', system-ui, sans-serif;
+  --font-display: 'Manrope', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -38,28 +40,28 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #070b11;
-  --bg-alt: #0a1118;
-  --surface: #0e1724;
-  --surface-2: #121e2e;
-  --line: #1b2a3b;
-  --line-strong: #2a4057;
+  --bg: #0f1115;
+  --bg-alt: #12151a;
+  --surface: #161920;
+  --surface-2: #1d222b;
+  --line: #262c38;
+  --line-strong: #353d4c;
 
-  --fg: #eaf7f6;
-  --muted: #93a9af;
-  --faint: #66808a;
+  --fg: #f3f5f8;
+  --muted: #9aa3b2;
+  --faint: #667085;
 
   --accent: #4fd6cc;
   --accent-solid: #39c5bb;
   --accent-solid-hover: #6ff7ec;
   --on-accent: #04100f;
   --accent-soft: rgba(57, 197, 187, 0.12);
-  --pink: #ff6fa5;
+  --pink: var(--accent);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px -14px rgba(0, 0, 0, 0.7);
-  --shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
-  --glow: rgba(57, 197, 187, 0.12);
-  --dot: rgba(234, 247, 246, 0.07);
+  --shadow-card: none;
+  --shadow-pop: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --glow: transparent;
+  --dot: transparent;
 }
 
 /* Expose tokens as Tailwind colors: bg-bg, bg-surface, text-fg, border-line … */
@@ -140,23 +142,21 @@ html.theme-switching *::after {
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--shadow-card);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .card-hover:hover {
-  border-color: color-mix(in srgb, var(--accent-solid) 55%, var(--line));
-  transform: translateY(-2px);
+  border-color: var(--line-strong);
 }
 
 .btn-primary {
   background: var(--accent-solid);
   color: var(--on-accent);
-  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent-solid) 70%, transparent);
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
-.btn-primary:hover { background: var(--accent-solid-hover); transform: translateY(-1px); }
-.btn-primary:active { transform: translateY(0); }
+.btn-primary:hover { background: var(--accent-solid-hover); }
+.btn-primary:active { transform: translateY(1px); }
 
 .btn-ghost {
   background: var(--surface);
@@ -164,25 +164,29 @@ html.theme-switching *::after {
   border: 1px solid var(--line-strong);
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
-.btn-ghost:hover { border-color: var(--accent-solid); background: var(--accent-soft); transform: translateY(-1px); }
+.btn-ghost:hover { border-color: var(--fg); background: var(--surface-2); }
+.btn-ghost:active { transform: translateY(1px); }
 
 /* Section wrapper spacing */
-.section-wrap {
-  max-width: 80rem;
+/* 1120px content column, 96px between sections (64px on mobile) */
+.container-x {
+  max-width: calc(70rem + 2.5rem);
   margin-inline: auto;
-  padding: 2.5rem 1rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) { .container-x { max-width: calc(70rem + 3rem); padding-inline: 1.5rem; } }
+
+.section-wrap {
+  max-width: calc(70rem + 2.5rem);
+  margin-inline: auto;
+  padding: 2rem 1.25rem;
   scroll-margin-top: 4.5rem;
 }
-@media (min-width: 640px) { .section-wrap { padding: 3.75rem 1.5rem; } }
-@media (min-width: 1024px) { .section-wrap { padding-inline: 3rem; } }
-@media (min-width: 1280px) { .section-wrap { padding-inline: 4rem; } }
+@media (min-width: 640px) { .section-wrap { max-width: calc(70rem + 3rem); padding: 3rem 1.5rem; } }
 
-.gradient-text {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-solid) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.num { font-variant-numeric: tabular-nums; }
+
+.gradient-text { color: var(--accent); }
 
 /* Ambient page background */
 .bg-ambient {

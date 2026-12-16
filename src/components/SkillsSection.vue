@@ -52,7 +52,7 @@ const columns = [
     <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
       <div v-for="col in columns" :key="col.key" class="card card-hover p-6 sm:p-7">
         <div class="flex items-center gap-3.5 border-b border-line pb-5">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-accent-soft text-accent">
+          <span class="grid h-11 w-11 place-items-center rounded-[10px] border border-line bg-surface-2 text-fg">
             <component :is="col.icon" class="h-5 w-5" />
           </span>
           <div>

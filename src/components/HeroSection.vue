@@ -17,7 +17,7 @@ onMounted(() => {
 <template>
   <section
     id="hero"
-    class="relative mx-auto flex min-h-[92vh] w-full max-w-7xl flex-col justify-center px-4 pb-14 pt-28 sm:min-h-screen sm:px-6 sm:pb-16 sm:pt-32 lg:px-12 xl:px-16"
+    class="relative mx-auto flex min-h-[92vh] w-full max-w-[calc(70rem+2.5rem)] flex-col justify-center px-5 pb-14 pt-28 sm:min-h-screen sm:max-w-[calc(70rem+3rem)] sm:px-6 sm:pb-16 sm:pt-32"
   >
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <!-- Copy -->
@@ -29,7 +29,7 @@ onMounted(() => {
           :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
         >
           Ismail<br />
-          <span class="gradient-text">Gayratov</span>
+          Gayratov<span class="text-accent">.</span>
         </h1>
 
         <div
@@ -55,7 +55,7 @@ onMounted(() => {
           <a
             href="/Ismail_Gayratov_Resume.pdf"
             download="Ismail_Gayratov_Resume.pdf"
-            class="btn-primary group inline-flex items-center gap-2.5 rounded-xl px-6 py-4 text-base font-semibold"
+            class="btn-primary group inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 text-base font-semibold"
             @click="soundManager.playChime()"
           >
             <FileDown class="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -66,7 +66,7 @@ onMounted(() => {
             :href="portfolioData.telegram"
             target="_blank"
             rel="noopener"
-            class="btn-ghost group inline-flex items-center gap-2.5 rounded-xl px-5 py-4 text-base font-semibold"
+            class="btn-ghost group inline-flex items-center gap-2.5 rounded-[10px] px-5 py-4 text-base font-semibold"
             @click="soundManager.playClick()"
           >
             <Send class="h-4 w-4 text-accent" />
@@ -81,16 +81,16 @@ onMounted(() => {
           :class="isLoaded ? 'opacity-100' : 'opacity-0'"
         >
           <div class="pr-4">
-            <dd class="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.years }}</dd>
-            <dt class="mt-1.5 text-sm text-muted">{{ t.hero.fintechExp }}</dt>
+            <dd class="num font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.years }}</dd>
+            <dt class="mt-1.5 font-mono text-xs uppercase tracking-[0.04em] text-faint">{{ t.hero.fintechExp }}</dt>
           </div>
           <div class="px-4">
-            <dd class="font-display text-3xl font-bold tracking-[-0.03em] text-accent sm:text-4xl">−70%</dd>
-            <dt class="mt-1.5 text-sm text-muted">{{ t.hero.degreeGpa }}</dt>
+            <dd class="num font-display text-3xl font-bold tracking-[-0.03em] text-accent sm:text-4xl">−70%</dd>
+            <dt class="mt-1.5 font-mono text-xs uppercase tracking-[0.04em] text-faint">{{ t.hero.degreeGpa }}</dt>
           </div>
           <div class="pl-4">
-            <dd class="font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.c1Level }}</dd>
-            <dt class="mt-1.5 text-sm text-muted">{{ t.hero.englishLevel }}</dt>
+            <dd class="num font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.c1Level }}</dd>
+            <dt class="mt-1.5 font-mono text-xs uppercase tracking-[0.04em] text-faint">{{ t.hero.englishLevel }}</dt>
           </div>
         </dl>
       </div>
@@ -101,8 +101,7 @@ onMounted(() => {
         :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
       >
         <div class="relative w-full max-w-[400px]">
-          <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent-solid/25 via-transparent to-pink/25 blur-2xl" aria-hidden="true" />
-          <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-surface p-2 shadow-pop">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface p-1.5">
             <picture>
               <source srcset="/isa-photo.webp" type="image/webp" />
               <img
@@ -110,7 +109,7 @@ onMounted(() => {
                 alt="Ismail Gayratov — Frontend & Full-Stack Developer"
                 width="900"
                 height="1200"
-                class="h-full w-full rounded-[1.25rem] object-cover object-center"
+                class="h-full w-full rounded-[11px] object-cover object-center"
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
@@ -118,7 +117,7 @@ onMounted(() => {
             </picture>
           </div>
 
-          <div class="absolute -bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-card backdrop-blur-xl sm:left-auto sm:-left-6 sm:right-auto sm:min-w-[250px]">
+          <div class="absolute -bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 sm:left-auto sm:-left-6 sm:right-auto sm:min-w-[250px]">
             <div class="flex items-center gap-2.5">
               <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent-soft text-accent">
                 <MapPin class="h-4 w-4" />
