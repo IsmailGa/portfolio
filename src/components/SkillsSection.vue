@@ -16,12 +16,12 @@ const frontendSkills: Skill[] = [
 ]
 
 const backendDataSkills: Skill[] = [
-  { name: 'Node.js', featured: true },
-  { name: 'Express.js', featured: false },
+  { name: 'Python', featured: true },
+  { name: 'FastAPI', featured: true },
   { name: 'Django & DRF', featured: true },
-  { name: 'FastAPI', featured: false },
   { name: 'REST API Design', featured: true },
   { name: 'PostgreSQL', featured: true },
+  { name: 'Node.js & Express', featured: false },
   { name: 'MySQL & MongoDB', featured: false }
 ]
 

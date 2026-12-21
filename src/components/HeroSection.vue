@@ -17,8 +17,11 @@ onMounted(() => {
 <template>
   <section
     id="hero"
-    class="relative mx-auto flex min-h-[92vh] w-full max-w-[calc(70rem+2.5rem)] flex-col justify-center px-5 pb-14 pt-28 sm:min-h-screen sm:max-w-[calc(70rem+3rem)] sm:px-6 sm:pb-16 sm:pt-32"
+    class="relative isolate mx-auto flex min-h-[92vh] w-full max-w-[calc(70rem+2.5rem)] flex-col justify-center px-5 pb-14 pt-28 sm:min-h-screen sm:max-w-[calc(70rem+3rem)] sm:px-6 sm:pb-16 sm:pt-32"
   >
+    <!-- Oversized monogram behind the hero -->
+    <div aria-hidden="true" class="giant-letters -right-[4vw] bottom-[2vh] text-[clamp(18rem,44vw,40rem)]">IG</div>
+
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <!-- Copy -->
       <div class="flex flex-col lg:col-span-7">
@@ -86,7 +89,7 @@ onMounted(() => {
           </div>
           <div class="px-4">
             <dd class="num font-display text-3xl font-bold tracking-[-0.03em] text-accent sm:text-4xl">−70%</dd>
-            <dt class="mt-1.5 font-mono text-xs uppercase tracking-[0.04em] text-faint">{{ t.hero.degreeGpa }}</dt>
+            <dt class="mt-1.5 font-mono text-xs uppercase tracking-[0.04em] text-faint">{{ t.hero.buildTime }}</dt>
           </div>
           <div class="pl-4">
             <dd class="num font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{{ t.hero.c1Level }}</dd>
@@ -101,7 +104,7 @@ onMounted(() => {
         :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
       >
         <div class="relative w-full max-w-[400px]">
-          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface p-1.5">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-surface p-1.5">
             <picture>
               <source srcset="/isa-photo.webp" type="image/webp" />
               <img
@@ -109,7 +112,7 @@ onMounted(() => {
                 alt="Ismail Gayratov — Frontend & Full-Stack Developer"
                 width="900"
                 height="1200"
-                class="h-full w-full rounded-[11px] object-cover object-center"
+                class="h-full w-full rounded-[22px] object-cover object-center"
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
@@ -117,7 +120,7 @@ onMounted(() => {
             </picture>
           </div>
 
-          <div class="absolute -bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 sm:left-auto sm:-left-6 sm:right-auto sm:min-w-[250px]">
+          <div class="absolute -bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 sm:left-auto sm:-left-6 sm:right-auto sm:min-w-[250px]">
             <div class="flex items-center gap-2.5">
               <span class="grid h-8 w-8 place-items-center rounded-lg bg-accent-soft text-accent">
                 <MapPin class="h-4 w-4" />

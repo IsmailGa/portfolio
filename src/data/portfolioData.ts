@@ -41,15 +41,15 @@ export const portfolioData = {
   email: "gaismail777@gmail.com",
   phone: "+998 77 488 7875",
   github: "https://github.com/IsmailGa",
-  linkedin: "https://linkedin.com/in/ismail-gayratov",
+  linkedin: "https://www.linkedin.com/in/ismail-gayratov-306386247/",
   telegram: "https://t.me/theiiisssaaa",
   telegramHandle: "@theiiisssaaa",
 
-  summary: `Frontend developer with 2 years of experience in fintech, building a digital banking platform used by 2,000+ business clients. Strong in Vue 3, React / Next.js and TypeScript, with practical Node.js experience. Introduced Feature-Sliced Design and automated testing into a production codebase, cutting build time by 70% and reducing client complaints by 35%. Seeking a full-time remote role.`,
+  summary: `Frontend developer with 2 years of experience in fintech, building a digital banking platform used by 2,000+ business clients. Strong in Vue 3, React / Next.js and TypeScript, with a Python backend (FastAPI, Django). Introduced Feature-Sliced Design and automated testing into a production codebase, cutting build time by 70% and reducing client complaints by 35%. Seeking a full-time remote role.`,
 
   keyMetrics: [
     { label: "Fintech & Banking Systems", value: "2+ Years", sub: "Production experience" },
-    { label: "Core Web Stack", value: "Vue 3 / React / TS", sub: "Node.js / Vitest" },
+    { label: "Core Web Stack", value: "Vue 3 / React / TS", sub: "Python / FastAPI / Vitest" },
     { label: "Build Time Reduction", value: "-70%", sub: "5 min to 1.5 min at Trustbank" },
     { label: "English Proficiency", value: "C1 Advanced", sub: "Fluent technical & spoken" },
   ],
@@ -161,10 +161,10 @@ export const portfolioData = {
       title: "Backend",
       code: "BE",
       skills: [
-        { name: "Node.js", featured: true },
-        { name: "Express", featured: false },
+        { name: "Python", featured: true },
+        { name: "FastAPI", featured: true },
         { name: "Django / DRF", featured: true },
-        { name: "FastAPI", featured: false },
+        { name: "Node.js / Express", featured: false },
         { name: "REST API", featured: true }
       ]
     },
@@ -238,7 +238,7 @@ export const portfolioData = {
     "VITEST UNIT & INTEGRATION TESTING",
     "FEATURE-SLICED DESIGN",
     "DOCKER & CI/CD",
-    "NODE.JS & POSTGRESQL",
+    "PYTHON, FASTAPI & POSTGRESQL",
     "TASHKENT UTC+5"
   ]
 }

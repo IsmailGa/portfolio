@@ -211,7 +211,7 @@ watch(lightbox, (v) => {
         <!-- Case (swaps on scroll) -->
         <div class="relative min-h-0 flex-1">
           <Transition :name="`case-${direction}`">
-            <article :key="active.id" class="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+            <article :key="active.id" class="absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
               <div class="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_380px]">
                 <!-- Left: story -->
                 <div data-native-scroll class="flex min-h-0 flex-col overflow-y-auto px-10 pb-8 pt-9 [scrollbar-width:thin] xl:px-12">
@@ -322,7 +322,7 @@ watch(lightbox, (v) => {
           v-for="item in items"
           :key="item.id"
           :ref="setMobileEl(item.id)"
-          class="scroll-mt-[140px] overflow-hidden rounded-2xl border border-line bg-surface"
+          class="scroll-mt-[140px] overflow-hidden rounded-3xl border border-line bg-surface"
         >
           <div class="p-6 sm:p-9">
             <span class="inline-block rounded-full bg-accent-soft px-3.5 py-1 text-sm font-semibold text-accent">{{ item.badge }}</span>

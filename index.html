@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="ru" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -15,8 +15,12 @@
       (function () {
         try {
           var s = localStorage.getItem('user_theme');
-          var t = s === 'dark' ? 'dark' : 'light';
+          var t = s === 'dark' || s === 'light'
+            ? s
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', t);
+          var l = localStorage.getItem('user_lang') || 'RU';
+          document.documentElement.lang = l.toLowerCase();
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'light');
         }

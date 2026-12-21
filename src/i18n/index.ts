@@ -5,8 +5,14 @@ export type Language = 'EN' | 'RU' | 'UZ'
 const savedLang = (typeof window !== 'undefined' ? localStorage.getItem('user_lang') : null) as Language | null
 export const currentLang = ref<Language>(savedLang || 'RU')
 
+const applyDocumentLang = (lang: Language) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = lang.toLowerCase()
+}
+applyDocumentLang(currentLang.value)
+
 export const setLanguage = (lang: Language) => {
   currentLang.value = lang
+  applyDocumentLang(lang)
   if (typeof window !== 'undefined') {
     localStorage.setItem('user_lang', lang)
   }
@@ -30,7 +36,7 @@ export const translations = {
       location: 'Ташкент (UTC+5)',
       role: 'Frontend / Full-Stack Разработчик',
       subRole: 'Финтех и ДБО Платформы',
-      pitch: 'Разрабатываю высокопроизводительные клиентские интерфейсы и внутренние панели управления для банковских систем. Экспертиза в Vue 3, React, Next.js, TypeScript и Node.js, подкрепленная тестами Vitest и Docker.',
+      pitch: 'Разрабатываю высокопроизводительные клиентские интерфейсы и внутренние панели управления для банковских систем. Экспертиза в Vue 3, React, Next.js и TypeScript, бэкенд на Python и FastAPI, подкрепленная тестами Vitest и Docker.',
       downloadResume: 'СКАЧАТЬ РЕЗЮМЕ (PDF)',
       viewDossier: 'ОТКРЫТЬ ДОСЬЕ',
       telegram: 'ТЕЛЕГРАМ',
@@ -43,18 +49,18 @@ export const translations = {
       dboRateUsd: 'USD / UZS Курс',
       testPassed: 'Пройдено',
       testDuration: 'мс',
-      fintechExp: 'ОПЫТ В ФИНТЕХЕ',
-      degreeGpa: 'СБОРКА',
-      englishLevel: 'АНГЛИЙСКИЙ',
-      years: '2+ Года',
-      c1Level: 'C1 Свободный'
+      fintechExp: 'ГОДА В ФИНТЕХЕ',
+      buildTime: 'СБОРКА',
+      englishLevel: 'СВОБОДНЫЙ АНГЛИЙСКИЙ',
+      years: '2+',
+      c1Level: 'C1'
     },
     ticker: [
       'ОТКРЫТ К УДАЛЕННОЙ РАБОТЕ',
       'СВОБОДНЫЙ АНГЛИЙСКИЙ C1',
       'VUE 3 (COMPOSITION API)',
       'REACT И NEXT.JS',
-      'TYPESCRIPT & NODE.JS',
+      'PYTHON & FASTAPI',
       'ФИНТЕХ И ЦИФРОВОЙ БАНКИНГ (ДБО)',
       'VITEST UNIT И ИНТЕГРАЦИОННЫЕ ТЕСТЫ',
       'FEATURE-SLICED DESIGN',
@@ -195,7 +201,7 @@ export const translations = {
     about: {
       titleMain: 'Архитектура и',
       titleAccent: 'ключевые ценности.',
-      summary: `Frontend-разработчик с 2 годами опыта в финтехе: разрабатываю платформу цифрового банкинга для 2 000+ бизнес-клиентов. Уверенно работаю с Vue 3, React / Next.js и TypeScript, есть практический опыт с Node.js. Внедрил Feature-Sliced Design и автотесты в продакшн-проект: время сборки сократилось на 70%, жалобы клиентов — на 35%. Ищу full-time удалённую позицию.`,
+      summary: `Frontend-разработчик с 2 годами опыта в финтехе: разрабатываю платформу цифрового банкинга для 2 000+ бизнес-клиентов. Уверенно работаю с Vue 3, React / Next.js и TypeScript, на бэкенде пишу на Python (FastAPI, Django). Внедрил Feature-Sliced Design и автотесты в продакшн-проект: время сборки сократилось на 70%, жалобы клиентов — на 35%. Ищу full-time удалённую позицию.`,
       quote: 'Создание надежных веб-систем, выдерживающих высокие нагрузки.',
       degreeLabel: 'Высшее образование:',
       englishLabel: 'Уровень английского:',
@@ -249,7 +255,7 @@ export const translations = {
       desc: 'Открыт к предложениям о постоянной работе (Full-time), контрактной разработке и техническому консультированию.',
       tashkentTime: 'Время в Ташкенте:',
       copyright: '© 2026 · Frontend & Full-Stack Инженер · Сделано в Ташкенте.',
-      designMotif: 'Стиль:'
+      builtWith: 'Сайт собран на'
     },
     modal: {
       fileName: 'Ismail_Gayratov_Resume.pdf',
@@ -283,7 +289,7 @@ export const translations = {
       location: 'Tashkent (UTC+5)',
       role: 'Frontend / Full-Stack Developer',
       subRole: 'Fintech & DBO Platforms',
-      pitch: 'Building high-performance client interfaces and internal operations portals for digital banking platforms. Strong with Vue 3, React, Next.js, TypeScript, and Node.js, backed by rigorous Vitest testing suites and Docker deployment.',
+      pitch: 'Building high-performance client interfaces and internal operations portals for digital banking platforms. Strong with Vue 3, React, Next.js and TypeScript, with Python and FastAPI on the backend, backed by rigorous Vitest testing suites and Docker deployment.',
       downloadResume: 'DOWNLOAD RESUME (PDF)',
       viewDossier: 'VIEW DOSSIER',
       telegram: 'TELEGRAM',
@@ -296,18 +302,18 @@ export const translations = {
       dboRateUsd: 'USD / UZS Rate',
       testPassed: 'Passed',
       testDuration: 'ms',
-      fintechExp: 'FINTECH EXP',
-      degreeGpa: 'BUILD TIME',
-      englishLevel: 'ENGLISH',
-      years: '2+ Years',
-      c1Level: 'C1 Fluent'
+      fintechExp: 'YEARS IN FINTECH',
+      buildTime: 'BUILD TIME',
+      englishLevel: 'FLUENT ENGLISH',
+      years: '2+',
+      c1Level: 'C1'
     },
     ticker: [
       'OPEN TO REMOTE WORK',
       'FLUENT ENGLISH C1',
       'VUE 3 (COMPOSITION API)',
       'REACT & NEXT.JS',
-      'TYPESCRIPT & NODE.JS',
+      'PYTHON & FASTAPI',
       'FINTECH & DIGITAL BANKING (DBO)',
       'VITEST UNIT & INTEGRATION TESTING',
       'FEATURE-SLICED DESIGN',
@@ -448,7 +454,7 @@ export const translations = {
     about: {
       titleMain: 'Architecture &',
       titleAccent: 'core values.',
-      summary: `Frontend developer with 2 years of experience in fintech, building a digital banking platform used by 2,000+ business clients. Strong in Vue 3, React / Next.js and TypeScript, with practical Node.js experience. Introduced Feature-Sliced Design and automated testing into a production codebase, cutting build time by 70% and reducing client complaints by 35%. Seeking a full-time remote role.`,
+      summary: `Frontend developer with 2 years of experience in fintech, building a digital banking platform used by 2,000+ business clients. Strong in Vue 3, React / Next.js and TypeScript, with a Python backend (FastAPI, Django). Introduced Feature-Sliced Design and automated testing into a production codebase, cutting build time by 70% and reducing client complaints by 35%. Seeking a full-time remote role.`,
       quote: 'Building software that scales reliably under load.',
       degreeLabel: 'Academic Degree:',
       englishLabel: 'English Proficiency:',
@@ -502,7 +508,7 @@ export const translations = {
       desc: 'Currently open to full-time engineering positions, contract development, and technical consulting.',
       tashkentTime: 'Tashkent Time:',
       copyright: '© 2026 · Frontend & Full-Stack Engineer · Built in Tashkent.',
-      designMotif: 'Design Motif:'
+      builtWith: 'Built with'
     },
     modal: {
       fileName: 'Ismail_Gayratov_Resume.pdf',
@@ -536,7 +542,7 @@ export const translations = {
       location: 'Toshkent (UTC+5)',
       role: 'Frontend / Full-Stack Dasturchi',
       subRole: 'Fintech va DBO Tizimlari',
-      pitch: 'Raqamli bank platformalari uchun yuqori unumdorlikka ega mijoz interfeyslari va boshqaruv panellarini ishlab chiqish. Vue 3, React, Next.js, TypeScript va Node.js bo\'yicha chuqur tajriba, Vitest testlari va Docker infratuzilmasi.',
+      pitch: 'Raqamli bank platformalari uchun yuqori unumdorlikka ega mijoz interfeyslari va boshqaruv panellarini ishlab chiqish. Vue 3, React, Next.js va TypeScript bo\'yicha chuqur tajriba, backendda Python va FastAPI, Vitest testlari va Docker infratuzilmasi.',
       downloadResume: 'REZYUMENI YUKLASH (PDF)',
       viewDossier: 'REZYUMENI KO\'RISH',
       telegram: 'TELEGRAM',
@@ -549,18 +555,18 @@ export const translations = {
       dboRateUsd: 'USD / UZS Kursi',
       testPassed: 'Muvaffaqiyatli',
       testDuration: 'ms',
-      fintechExp: 'FINTECH TAJRIBA',
-      degreeGpa: 'BUILD VAQTI',
-      englishLevel: 'INGLIZ TILI',
-      years: '2+ Yil',
-      c1Level: 'C1 Ravon'
+      fintechExp: 'YIL FINTECHDA',
+      buildTime: 'BUILD VAQTI',
+      englishLevel: 'RAVON INGLIZ TILI',
+      years: '2+',
+      c1Level: 'C1'
     },
     ticker: [
       'MASOFAVIY ISHGA TAYYOR',
       'RAVON INGLIZ TILI C1',
       'VUE 3 (COMPOSITION API)',
       'REACT VA NEXT.JS',
-      'TYPESCRIPT & NODE.JS',
+      'PYTHON & FASTAPI',
       'FINTECH VA RAQAMLI BANKING (DBO)',
       'VITEST UNIT VA INTEGRATSION TESTLAR',
       'FEATURE-SLICED DESIGN',
@@ -701,7 +707,7 @@ export const translations = {
     about: {
       titleMain: 'Arxitektura va',
       titleAccent: 'asosiy qadriyatlar.',
-      summary: `Fintech sohasida 2 yillik tajribaga ega frontend dasturchi: 2 000+ biznes mijoz foydalanadigan raqamli bank platformasini ishlab chiqaman. Vue 3, React / Next.js va TypeScript bo\'yicha kuchli bilim, Node.js bilan amaliy tajriba. Production loyihaga Feature-Sliced Design va avtotestlarni joriy qilib, build vaqtini 70% ga, mijozlar shikoyatlarini 35% ga kamaytirdim. Full-time masofaviy ish izlayapman.`,
+      summary: `Fintech sohasida 2 yillik tajribaga ega frontend dasturchi: 2 000+ biznes mijoz foydalanadigan raqamli bank platformasini ishlab chiqaman. Vue 3, React / Next.js va TypeScript bo\'yicha kuchli bilim, backendda Python (FastAPI, Django) bilan ishlayman. Production loyihaga Feature-Sliced Design va avtotestlarni joriy qilib, build vaqtini 70% ga, mijozlar shikoyatlarini 35% ga kamaytirdim. Full-time masofaviy ish izlayapman.`,
       quote: 'Yuqori yuklamalarda ishonchli va barqaror ishlaydigan tizimlar yaratish.',
       degreeLabel: 'Oliy Ma\'lumot:',
       englishLabel: 'Ingliz Tili:',
@@ -755,7 +761,7 @@ export const translations = {
       desc: 'Full-time ish takliflari, shartnoma asosidagi loyihalar va texnik konsultatsiyalar uchun ochiqman.',
       tashkentTime: 'Toshkent Vaqti:',
       copyright: '© 2026 · Frontend & Full-Stack Dasturchi · Toshkentda yaratilgan.',
-      designMotif: 'Uslub:'
+      builtWith: 'Sayt texnologiyasi:'
     },
     modal: {
       fileName: 'Ismail_Gayratov_Resume.pdf',

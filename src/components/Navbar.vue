@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import { t, currentLang, setLanguage, type Language } from '../i18n'
+import { t } from '../i18n'
+import LangSwitch from './LangSwitch.vue'
 import { soundManager } from '../utils/sound'
 import { theme, toggleTheme } from '../utils/theme'
 import { Volume2, VolumeX, Menu, X, FileDown, Send, ArrowUpRight, Sun, Moon } from 'lucide-vue-next'
@@ -17,13 +18,6 @@ const navLinks = computed(() => [
   { name: t.value.nav.education, href: '#education', id: 'education' },
   { name: t.value.nav.contact, href: '#contact', id: 'contact' }
 ])
-
-const languages: Language[] = ['RU', 'EN', 'UZ']
-
-const switchLang = (code: Language) => {
-  if (currentLang.value === code) return
-  setLanguage(code)
-}
 
 const toggleSound = () => {
   isMuted.value = soundManager.toggleMute()
@@ -122,53 +116,45 @@ onUnmounted(() => {
 
         <!-- Actions -->
         <div class="flex items-center gap-2 shrink-0">
-          <div class="hidden sm:inline-flex items-center rounded-lg border border-line bg-surface p-0.5" role="group" aria-label="Language">
-            <button
-              v-for="lang in languages"
-              :key="lang"
-              type="button"
-              class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors cursor-pointer"
-              :class="currentLang === lang ? 'bg-accent-solid text-on-accent' : 'text-muted hover:text-fg'"
-              :aria-pressed="currentLang === lang"
-              @click="switchLang(lang)"
-            >
-              {{ lang }}
-            </button>
-          </div>
+          <LangSwitch class="hidden sm:inline-grid" />
 
           <button
             type="button"
-            class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted hover:text-fg hover:border-line-strong transition-colors cursor-pointer"
+            class="icon-btn"
             :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
             @click="onToggleTheme"
           >
-            <Sun v-if="theme === 'dark'" class="h-4 w-4" />
-            <Moon v-else class="h-4 w-4" />
+            <Transition name="icon-swap" mode="out-in">
+              <Sun v-if="theme === 'dark'" key="sun" class="h-4 w-4" />
+              <Moon v-else key="moon" class="h-4 w-4" />
+            </Transition>
           </button>
 
           <button
             type="button"
-            class="hidden sm:grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted hover:text-fg hover:border-line-strong transition-colors cursor-pointer"
+            class="icon-btn hidden sm:grid"
             :aria-label="isMuted ? 'Unmute interface sounds' : 'Mute interface sounds'"
             @click="toggleSound"
           >
-            <VolumeX v-if="isMuted" class="h-4 w-4" />
-            <Volume2 v-else class="h-4 w-4" />
+            <Transition name="icon-swap" mode="out-in">
+              <VolumeX v-if="isMuted" key="off" class="h-4 w-4" />
+              <Volume2 v-else key="on" class="h-4 w-4" />
+            </Transition>
           </button>
 
           <a
             href="/Ismail_Gayratov_Resume.pdf"
             download="Ismail_Gayratov_Resume.pdf"
-            class="btn-primary hidden xl:inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold"
+            class="btn-primary group hidden xl:inline-flex h-10 items-center gap-2 px-5 text-sm font-semibold"
             @click="soundManager.playChime()"
           >
-            <FileDown class="h-4 w-4" />
+            <FileDown class="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             <span>{{ t.nav.resume }}</span>
           </a>
 
           <button
             type="button"
-            class="lg:hidden grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-fg cursor-pointer"
+            class="icon-btn lg:hidden text-fg"
             aria-label="Open navigation menu"
             @click="mobileMenuOpen = true; soundManager.playClick()"
           >
@@ -203,16 +189,18 @@ onUnmounted(() => {
           <div class="flex items-center gap-2">
             <button
               type="button"
-              class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted"
+              class="icon-btn"
               :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
               @click="onToggleTheme"
             >
-              <Sun v-if="theme === 'dark'" class="h-4 w-4" />
-              <Moon v-else class="h-4 w-4" />
+              <Transition name="icon-swap" mode="out-in">
+                <Sun v-if="theme === 'dark'" key="sun" class="h-4 w-4" />
+                <Moon v-else key="moon" class="h-4 w-4" />
+              </Transition>
             </button>
             <button
               type="button"
-              class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface"
+              class="icon-btn text-fg"
               aria-label="Close navigation menu"
               @click="mobileMenuOpen = false; soundManager.playClick()"
             >
@@ -222,18 +210,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex-1 overflow-y-auto px-5 py-6">
-          <div class="mb-5 inline-flex items-center rounded-lg border border-line bg-surface p-0.5" role="group" aria-label="Language">
-            <button
-              v-for="lang in languages"
-              :key="lang"
-              type="button"
-              class="px-3.5 py-1.5 rounded-md font-mono text-xs font-semibold"
-              :class="currentLang === lang ? 'bg-accent-solid text-on-accent' : 'text-muted'"
-              @click="switchLang(lang)"
-            >
-              {{ lang }}
-            </button>
-          </div>
+          <LangSwitch size="lg" class="mb-6" />
 
           <a
             v-for="(link, idx) in navLinks"
@@ -256,7 +233,7 @@ onUnmounted(() => {
           <a
             href="/Ismail_Gayratov_Resume.pdf"
             download="Ismail_Gayratov_Resume.pdf"
-            class="btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold"
+            class="btn-primary flex h-13 w-full items-center justify-center gap-2 text-base font-semibold"
             @click="soundManager.playChime(); mobileMenuOpen = false"
           >
             <FileDown class="h-4 w-4" />
@@ -266,7 +243,7 @@ onUnmounted(() => {
             href="https://t.me/theiiisssaaa"
             target="_blank"
             rel="noopener"
-            class="btn-ghost flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-medium"
+            class="btn-ghost flex h-13 w-full items-center justify-center gap-2 text-base font-semibold"
             @click="mobileMenuOpen = false"
           >
             <Send class="h-4 w-4 text-accent" />

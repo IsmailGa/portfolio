@@ -13,7 +13,10 @@ const readStored = (): Theme | null => {
   }
 }
 
-export const theme = ref<Theme>(readStored() ?? 'light')
+const systemTheme = (): Theme =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+
+export const theme = ref<Theme>(readStored() ?? systemTheme())
 
 const apply = (value: Theme) => {
   document.documentElement.setAttribute('data-theme', value)

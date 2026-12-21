@@ -74,20 +74,22 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <footer id="contact" class="relative z-10 scroll-mt-20 border-t border-line bg-alt px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-12">
-    <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
+  <footer id="contact" class="brand-field relative z-10 scroll-mt-20 px-4 pb-8 pt-20 sm:px-6 sm:pt-28 lg:px-12">
+    <!-- Oversized monogram on the teal field -->
+    <div aria-hidden="true" class="giant-letters -left-[3vw] -bottom-[6vw] text-[clamp(20rem,52vw,48rem)]">IG</div>
 
-      <h2 class="max-w-4xl font-display text-[clamp(2.5rem,6.2vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em]">
+    <div class="mx-auto max-w-4xl rounded-[28px] bg-surface px-5 py-12 text-center text-fg sm:px-12 sm:py-16">
+      <h2 class="mx-auto max-w-3xl font-display text-[clamp(2.25rem,5.6vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.04em]">
         {{ t.contact.titleMain }}
         <span class="text-accent">{{ t.contact.titleAccent }}</span>
       </h2>
 
-      <p class="mt-6 max-w-2xl text-lg leading-[1.5] text-muted sm:text-xl">{{ t.contact.desc }}</p>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-[1.5] text-muted sm:text-xl">{{ t.contact.desc }}</p>
 
-      <div class="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+      <div class="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
         <button
           type="button"
-          class="btn-primary inline-flex cursor-pointer items-center justify-center gap-3 rounded-[10px] px-7 py-4 text-base font-semibold"
+          class="btn-primary inline-flex min-w-0 cursor-pointer items-center justify-center gap-3 px-7 py-4 text-base font-semibold"
           @click="copyEmail"
         >
           <Mail class="h-4 w-4 shrink-0" />
@@ -99,7 +101,7 @@ onUnmounted(() => {
           :href="portfolioData.telegram"
           target="_blank"
           rel="noopener"
-          class="btn-ghost group inline-flex items-center justify-center gap-2.5 rounded-[10px] px-6 py-4 text-base font-semibold"
+          class="btn-ghost group inline-flex items-center justify-center gap-2.5 px-6 py-4 text-base font-semibold"
           @click="soundManager.playClick()"
         >
           <Send class="h-4 w-4 text-accent" />
@@ -108,10 +110,10 @@ onUnmounted(() => {
         </a>
       </div>
 
-      <div class="mt-8 flex w-full max-w-2xl flex-wrap items-center justify-center gap-2.5">
+      <div class="mt-6 flex w-full flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
-          class="btn-ghost inline-flex cursor-pointer items-center gap-2 rounded-[10px] px-4 py-2.5 text-base"
+          class="btn-ghost inline-flex cursor-pointer items-center gap-2 px-4 py-2.5 text-base"
           @click="copyPhone"
         >
           <Phone class="h-4 w-4 text-accent" />
@@ -119,33 +121,32 @@ onUnmounted(() => {
           <component :is="copiedPhone ? Check : Copy" class="h-3.5 w-3.5 text-faint" />
         </button>
 
-        <a :href="portfolioData.github" target="_blank" rel="noopener" class="btn-ghost inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-base">
+        <a :href="portfolioData.github" target="_blank" rel="noopener" class="btn-ghost inline-flex items-center gap-2 px-4 py-2.5 text-base">
           <Github class="h-4 w-4 text-accent" />
           <span>GitHub</span>
           <ArrowUpRight class="h-3.5 w-3.5 text-faint" />
         </a>
 
-        <a :href="portfolioData.linkedin" target="_blank" rel="noopener" class="btn-ghost inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-base">
+        <a :href="portfolioData.linkedin" target="_blank" rel="noopener" class="btn-ghost inline-flex items-center gap-2 px-4 py-2.5 text-base">
           <Linkedin class="h-4 w-4 text-accent" />
           <span>LinkedIn</span>
           <ArrowUpRight class="h-3.5 w-3.5 text-faint" />
         </a>
       </div>
 
-      <div class="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted">
+      <div class="mt-8 inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-4 py-2 text-sm text-muted">
         <Clock class="h-3.5 w-3.5 text-accent" />
         <span>{{ t.contact.tashkentTime }}</span>
         <span class="num font-mono font-semibold text-fg">{{ tashkentTime || '--:--:--' }}</span>
         <span class="font-mono text-accent">UTC+5</span>
       </div>
+    </div>
 
-      <div class="mt-14 flex w-full flex-col items-center justify-between gap-3 border-t border-line pt-6 text-sm text-faint sm:flex-row">
-        <div>{{ t.contact.copyright }}</div>
-        <div class="flex items-center gap-2">
-          <span>{{ t.contact.designMotif }}</span>
-          <span class="font-semibold text-muted">Miku Pulse</span>
-          <span class="h-1.5 w-1.5 rounded-full bg-accent-solid" />
-        </div>
+    <div class="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-3 text-sm sm:flex-row">
+      <div class="opacity-80">{{ t.contact.copyright }}</div>
+      <div class="flex items-center gap-2">
+        <span class="opacity-80">{{ t.contact.builtWith }}</span>
+        <span class="font-semibold">Vue 3 · Tailwind</span>
       </div>
     </div>
   </footer>

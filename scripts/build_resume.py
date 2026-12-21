@@ -56,11 +56,11 @@ def header(c, doc):
     c.drawString(M, H - 42, 'ISMAIL GAYRATOV')
     c.setFillColor(HEAD_SUB)
     c.setFont('Helvetica', 12.5)
-    c.drawString(M, H - 62, 'Full-Stack Developer  |  Vue  |  React  |  TypeScript  |  Django')
+    c.drawString(M, H - 62, 'Full-Stack Developer  |  Vue  |  React  |  TypeScript  |  Python / FastAPI')
     c.setFillColor(HexColor('#e6ecf7'))
     c.setFont('Helvetica', 8.6)
     c.drawString(M, H - 82, 'Tashkent, Uzbekistan   |   gaismail777@gmail.com   |   +998 77 488 7875')
-    c.drawString(M, H - 95, 'github.com/IsmailGa   |   linkedin.com/in/ismail-gayratov   |   Telegram: @theiiisssaaa')
+    c.drawString(M, H - 95, 'github.com/IsmailGa   |   linkedin.com/in/ismail-gayratov-306386247   |   Telegram: @theiiisssaaa')
     c.restoreState()
 
 
@@ -94,8 +94,8 @@ def job(role, company, date, meta, bullets):
 section('SUMMARY')
 story.append(Paragraph(
     'Frontend / full-stack developer with 2+ years of experience in fintech, building a digital banking platform used by '
-    '<b>2,000+ business clients</b>. Strong in Vue 3, React / Next.js and TypeScript, with hands-on Node.js and '
-    'Django experience. Introduced Feature-Sliced Design and automated testing into a production codebase, cutting build '
+    '<b>2,000+ business clients</b>. Strong in Vue 3, React / Next.js and TypeScript, with a Python backend '
+    '(FastAPI, Django). Introduced Feature-Sliced Design and automated testing into a production codebase, cutting build '
     'time by 70% and client complaints by 35%. Built and solely ran a Vue + Django platform with <b>~3,000 DAU</b>. '
     'Seeking a full-time remote role.', styles['body']))
 
@@ -136,7 +136,7 @@ job('Frontend Developer (Internship)', 'Realsoft', 'Jun 2022 – Dec 2022', 'IT 
 section('SKILLS')
 rows = [
     ('Frontend', 'Vue 3, React, Next.js, TypeScript, JavaScript, Pinia, Zustand, Vuetify, Tailwind CSS, HTML5, CSS3'),
-    ('Backend', 'Python, Django, Django REST Framework, Node.js, Express, FastAPI, REST API'),
+    ('Backend', 'Python, FastAPI, Django, Django REST Framework, REST API, Node.js, Express'),
     ('Databases', 'PostgreSQL, MySQL, MongoDB'),
     ('Testing & DevOps', 'Vitest, Docker, Git, GitHub, GitLab CI/CD, Nginx, Linux VPS'),
     ('Practices', 'Feature-Sliced Design, Agile/Scrum, code refactoring, root-cause analysis'),
